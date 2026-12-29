@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BriefReady | Smart Project Brief Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">BriefReady<span>.</span></div>
+        <div class="nav-label">AI-Powered Requirement Analysis</div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <p class="tagline">TURN CONFUSION INTO CLARITY</p>
+
+            <h1>
+                Every great project starts with a
+                <span>clear brief.</span>
+            </h1>
+
+            <p class="subtitle">
+                Paste your client's project request. BriefReady will help
+                identify confirmed requirements, unclear details and missing information.
+            </p>
+
+        </section>
+
+        <!-- Project Request Input -->
+        <section class="input-card">
+
+            <label for="projectRequest">Your project request</label>
+
+<div class="sample-requests">
+
+    <p>Try a sample project:</p>
+
+    <button type="button" class="sample-btn"
+        data-sample="ecommerce">
+        E-Commerce Website
+    </button>
+
+    <button type="button" class="sample-btn"
+        data-sample="college">
+        College Management System
+    </button>
+
+    <button type="button" class="sample-btn"
+        data-sample="food">
+        Food Delivery Application
+    </button>
+
+</div>
+
+
+            <textarea
+                id="projectRequest"
+                maxlength="10000"
+                placeholder="Example: Build a modern website quickly for my bakery. It should display products and allow customers to contact us."
+            ></textarea>
+
+            <div class="input-footer">
+
+                <span id="charCount">0 / 10000 characters</span>
+
+                <div class="input-buttons">
+
+                    <button id="analyzeBtn" type="button">
+                        Analyze Request →
+                    </button>
+
+                    <button id="clearBtn" type="button">
+                        Clear / Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p id="statusMessage" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Analysis Results Section -->
+        <section id="resultsSection" class="results-section" hidden>
+
+            <div class="results-heading">
+
+                <p class="tagline">YOUR PROJECT ANALYSIS</p>
+
+                <h2>Here's what we understood</h2>
+
+                <p>
+                    Review the extracted requirements and clarify
+                    the missing details.
+                </p>
+
+            </div>
+
+            <!-- Three Classification Cards -->
+            <div class="analysis-grid">
+
+                <!-- Confirmed Requirements -->
+                <div class="analysis-card confirmed-result">
+
+                    <h3>✓ Confirmed Requirements</h3>
+
+                    <div id="confirmedResults"></div>
+
+                </div>
+
+                <!-- Unclear Requirements -->
+                <div class="analysis-card unclear-result">
+
+                    <h3>? Unclear Requirements</h3>
+
+                    <div id="unclearResults"></div>
+
+                </div>
+
+                <!-- Missing Requirements -->
+                <div class="analysis-card missing-result">
+
+                    <h3>! Missing Requirements</h3>
+
+                    <div id="missingResults"></div>
+
+                </div>
+
+            </div>
+
+            <!-- Editable Project Brief -->
+            <div class="output-card">
+
+                <h3>Editable Project Brief</h3>
+
+                <p>
+                    Review and edit the generated project brief.
+                </p>
+
+                <textarea
+                    id="projectBrief"
+                    rows="10"
+                    placeholder="Your generated project brief will appear here..."
+                ></textarea>
+
+            </div>
+
+            <!-- Deliverables Checklist -->
+            <div class="output-card">
+
+                <h3>Deliverables Checklist</h3>
+
+                <p>
+                    Review the items that need to be delivered.
+                </p>
+
+                <div id="deliverablesChecklist"></div>
+
+            </div>
+
+            <!-- Client Questions -->
+            <div class="output-card">
+
+                <h3>Questions for the Client</h3>
+
+                <p>
+                    These questions help clarify the project requirements.
+                </p>
+
+                <div id="clientQuestions"></div>
+
+            </div>
+
+            <!-- Output Actions -->
+            <div class="output-actions">
+
+                <button id="copyBriefBtn" type="button">
+                    Copy Project Brief
+                </button>
+
+                <button id="downloadPdfBtn" type="button">
+                    Download PDF
+                </button>
+
+                <p id="copyStatus" role="status" aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+        <!-- Feature Explanation -->
+        <section class="features">
+
+            <div class="feature-card confirmed">
+
+                <div class="feature-icon">✓</div>
+
+                <h3>Confirmed</h3>
+
+                <p>
+                    Requirements clearly stated in the original request.
+                </p>
+
+            </div>
+
+            <div class="feature-card unclear">
+
+                <div class="feature-icon">?</div>
+
+                <h3>Unclear</h3>
+
+                <p>
+                    Details that need further clarification.
+                </p>
+
+            </div>
+
+            <div class="feature-card missing">
+
+                <div class="feature-icon">!</div>
+
+                <h3>Missing</h3>
+
+                <p>
+                    Important information not provided by the client.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            BriefReady — Build with clarity. Deliver with confidence.
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
